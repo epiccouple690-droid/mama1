@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Mama!</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #ffc0cb;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #game-container { text-align: center; }
+        h1 { color: #d81b60; font-size: 2.5rem; margin-bottom: 40px; }
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            background-color: white;
+            color: #d81b60;
+            font-weight: bold;
+            position: absolute;
+            transition: all 0.1s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        /* Initial Positions */
+        #marwa { top: 60%; left: 20%; }
+        #ilyas { top: 60%; left: 45%; }
+        #adnan { top: 60%; left: 70%; }
+
+        #celebration {
+            display: none;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-container">
+        <h1>shekon katebghi ketar?</h1>
+        <button id="marwa" class="btn" onmouseover="move(this)">marwa</button>
+        <button id="ilyas" class="btn" onmouseover="move(this)">ilyas</button>
+        <button id="adnan" class="btn" onclick="startParty()">adnan</button>
+    </div>
+
+    <div id="celebration">
+        <h1 style="color: white; text-shadow: 2px 2px #d81b60;">
+            kent 3arf ghatekhtarini ya ahsan om<br>happy birthday mama
+        </h1>
+        <!-- Hidden YouTube Audio -->
+        <div id="music-player"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        function move(btn) {
+            const x = Math.random() * (window.innerWidth - btn.clientWidth);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function startParty() {
+            document.getElementById('game-container').style.display = 'none';
+            document.getElementById('celebration').style.display = 'block';
+            document.body.style.backgroundColor = "#ff69b4";
+
+            // Load Music
+            document.getElementById('music-player').innerHTML = 
+                '<iframe width="0" height="0" src="https://www.youtube.com/embed/5u4xTa3LR2U?autoplay=1" frameborder="0" allow="autoplay"></iframe>';
+
+            // Confetti loop
+            var end = Date.now() + (15 * 1000);
+            (function frame() {
+                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 } });
+                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 } });
+                if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+    </script>
+</body>
+</html>
